@@ -8,7 +8,7 @@ Edit content in `index.html`, styles in `styles.css`, and the figure in `pose.js
 
 ## The figure
 
-`pose.js` draws the 17 COCO keypoints that YOLOv8-pose detects. The wrist closest to the cursor follows it, after the tracking approach in the UBA thesis. Section colours come from the same limb palette: torso for Research, head for Writing, arms for Code, legs for Learning. With reduced motion turned on, the figure stands still.
+`pose.js` draws the 17 COCO keypoints that YOLOv8-pose detects. The wrist closest to the cursor follows it, after the tracking approach in the UBA thesis. The page palette is black, blues and white, set at the top of `styles.css`. The figure uses the original Ultralytics YOLO pose colours, set at the top of `pose.js`. With reduced motion turned on, the figure stands still.
 
 ## Publication previews
 

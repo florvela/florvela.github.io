@@ -6,18 +6,19 @@
   const papers = document.querySelector('.papers'), posts = document.querySelector('.posts');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
-  const C = { head: '#2fb400', arms: '#2f5bff', torso: '#e81fbd', legs: '#ff7300' };
+  // Ultralytics pose colours (limb_color and kpt_color in ultralytics/utils/plotting.py).
+  const C = { head: '#00ff00', arms: '#3399ff', torso: '#ff33ff', legs: '#ff8000' };
 
   // Keypoint names: l/r are screen left/right.
   const LINKS = [
     ['lAnkle', 'lKnee', 'legs'], ['rAnkle', 'rKnee', 'legs'], ['lKnee', 'lHip', 'legs'], ['rKnee', 'rHip', 'legs'],
-    ['lHip', 'rHip', 'torso'], ['lShoulder', 'lHip', 'torso'], ['rShoulder', 'rHip', 'torso'], ['lShoulder', 'rShoulder', 'torso'],
+    ['lHip', 'rHip', 'torso'], ['lShoulder', 'lHip', 'torso'], ['rShoulder', 'rHip', 'torso'], ['lShoulder', 'rShoulder', 'arms'],
     ['lEar', 'lShoulder', 'head'], ['rEar', 'rShoulder', 'head'], ['lEye', 'lEar', 'head'], ['rEye', 'rEar', 'head'],
     ['lEye', 'rEye', 'head'], ['nose', 'lEye', 'head'], ['nose', 'rEye', 'head'],
     ['lShoulder', 'lElbow', 'arms'], ['rShoulder', 'rElbow', 'arms'], ['lElbow', 'lWrist', 'arms'], ['rElbow', 'rWrist', 'arms'],
   ];
   const JOINTS = {
-    lAnkle: 'legs', rAnkle: 'legs', lKnee: 'legs', rKnee: 'legs', lHip: 'torso', rHip: 'torso',
+    lAnkle: 'legs', rAnkle: 'legs', lKnee: 'legs', rKnee: 'legs', lHip: 'legs', rHip: 'legs',
     lShoulder: 'arms', rShoulder: 'arms', lElbow: 'arms', rElbow: 'arms', lWrist: 'arms', rWrist: 'arms',
     lEar: 'head', rEar: 'head', lEye: 'head', rEye: 'head', nose: 'head',
   };
@@ -30,10 +31,10 @@
   add('rect', { class: 'hit', x: 70, y: 40, width: 160, height: 660 });
   const line = (width, colour) => LINKS.map(([, , part]) =>
     add('line', { 'stroke-width': width, 'stroke-linecap': 'round', stroke: colour || C[part] }));
-  const casing = line(27, '#fff');
-  const halo = Object.keys(JOINTS).map(() => add('circle', { r: 17, fill: '#fff' }));
+  const casing = line(27, '#030408');
+  const halo = Object.keys(JOINTS).map(() => add('circle', { r: 17, fill: '#030408' }));
   const limbs = line(13);
-  const dots = Object.values(JOINTS).map(part => add('circle', { r: 9.5, fill: '#fff', stroke: C[part], 'stroke-width': 6 }));
+  const dots = Object.values(JOINTS).map(part => add('circle', { r: 12, fill: C[part] }));
 
   const REST = { hipX: 0, hipY: 0, lean: 0, headX: 0, headY: 0, lx: 76, ly: 384, rx: 224, ry: 18, lKnee: 0, rKnee: 0, slide: 0, fold: 1, lBend: -1, rBend: 1 };
   const now = { ...REST };
